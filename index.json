@@ -7,13 +7,6 @@
   "permalink": "https://super3lr3y.github.io/0x3lr3yyy.github.io/writeups/first-writeup/"
  },
  {
-  "title": "REST API Security Analysis",
-  "section": "Research",
-  "summary": "Common vulnerabilities in REST APIs and how to prevent them",
-  "content": "article-content max-w-prose mb-20\"> Overview # REST APIs are everywhere in modern applications. This research explores common security pitfalls… Authentication Issues # One of the most common issues found in API security is… Authorization Flaws # Broken Object Level Authorization (BOLA) remains a top vulnerability… Conclusion # API security requires a defense-in-depth approach…",
-  "permalink": "https://super3lr3y.github.io/0x3lr3yyy.github.io/research/api-security-analysis/"
- },
- {
   "title": "CVE-2026-132089 - The Re-subscription Token Reset: Taking Over Newsletter Subscribers Without Email Access",
   "section": "Research",
   "summary": "CVE-2026-132089 (Newsletter < 9.4.0): re-subscribing an unconfirmed address silently rotates the subscriber key and returns it to the requester — allowing subscriber-record takeover without the confirmation email.",
