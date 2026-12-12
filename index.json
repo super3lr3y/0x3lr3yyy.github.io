@@ -1,12 +1,5 @@
 [
  {
-  "title": "My First Bug Bounty Writeup",
-  "section": "Writeups",
-  "summary": "A detailed writeup of my first bug bounty finding",
-  "content": "article-content max-w-prose mb-20\"> Introduction # This is my first bug bounty writeup. In this post, I’ll walk you through a cross-site scripting (XSS) vulnerability I discovered… Discovery # While testing the application, I noticed that the search functionality was reflecting user input without proper sanitization… Exploitation # The payload I used was: 1 < script > alert ( document . domain )</ script > Impact # This vulnerability could allow an attacker to… Remediation # The fix was straightforward - implement proper output encoding… Timeline # March 1, 2024 : Initial report March 5, 2024 : Triaged March 10, 2024 : Resolved March 15, 2024 : Bounty awarded",
-  "permalink": "https://super3lr3y.github.io/0x3lr3yyy.github.io/writeups/first-writeup/"
- },
- {
   "title": "CVE-2026-132089 - The Re-subscription Token Reset: Taking Over Newsletter Subscribers Without Email Access",
   "section": "Research",
   "summary": "CVE-2026-132089 (Newsletter < 9.4.0): re-subscribing an unconfirmed address silently rotates the subscriber key and returns it to the requester — allowing subscriber-record takeover without the confirmation email.",
