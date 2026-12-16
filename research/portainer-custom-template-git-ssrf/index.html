@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portainer Custom Templates: Git Repository URL SSRF (GHSA-wqqf-pwjh-2hm6) — 3lr3y // Research Operations</title>
-<meta name="description" content="How an authenticated Portainer user can make the server clone an arbitrary Git repository URL, turning custom templates into a blind SSRF into the Portainer host&#x27;s internal network.">
+<title>Portainer Custom Templates: Git Repository URL SSRF (CVE-2026-134756 / GHSA-wqqf-pwjh-2hm6) — 3lr3y // Research Operations</title>
+<meta name="description" content="CVE-2026-134756 (GHSA-wqqf-pwjh-2hm6): how an authenticated Portainer user can make the server clone an arbitrary Git repository URL, turning custom templates into a blind SSRF into the Portainer host&#x27;s internal network.">
 <link rel="canonical" href="https://super3lr3y.github.io/0x3lr3yyy.github.io/research/portainer-custom-template-git-ssrf/">
 <meta name="theme-color" content="#050a08">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="3lr3y // Research Operations">
-<meta property="og:title" content="Portainer Custom Templates: Git Repository URL SSRF (GHSA-wqqf-pwjh-2hm6) — 3lr3y // Research Operations">
-<meta property="og:description" content="How an authenticated Portainer user can make the server clone an arbitrary Git repository URL, turning custom templates into a blind SSRF into the Portainer host&#x27;s internal network.">
+<meta property="og:title" content="Portainer Custom Templates: Git Repository URL SSRF (CVE-2026-134756 / GHSA-wqqf-pwjh-2hm6) — 3lr3y // Research Operations">
+<meta property="og:description" content="CVE-2026-134756 (GHSA-wqqf-pwjh-2hm6): how an authenticated Portainer user can make the server clone an arbitrary Git repository URL, turning custom templates into a blind SSRF into the Portainer host&#x27;s internal network.">
 <meta property="og:url" content="https://super3lr3y.github.io/0x3lr3yyy.github.io/research/portainer-custom-template-git-ssrf/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" sizes="32x32" href="/0x3lr3yyy.github.io/favicon-32x32.png">
@@ -36,15 +36,16 @@
 <main>
 <div class="post__head">
 <div class="kicker"><span class="chip chip--medium">MEDIUM</span><span class="chip chip--infra">INFRASTRUCTURE</span><span class="chip">CASE_003</span></div>
-<h1>Portainer Custom Templates: Git Repository URL SSRF (GHSA-wqqf-pwjh-2hm6)</h1>
+<h1>Portainer Custom Templates: Git Repository URL SSRF (CVE-2026-134756 / GHSA-wqqf-pwjh-2hm6)</h1>
 <div class="post__meta"><span>2026-12-12</span><span>5 MIN</span><span>CASE_003</span></div>
 </div>
 <div class="prose"><p>Portainer lets users build custom templates from a Git repository. The repository URL is
 user-supplied, and the Portainer server clones it immediately when the template is created. The
 destination is only checked as a URL, so an authenticated user can point the clone at hosts the
-Portainer server can reach but the user cannot. This is GHSA-wqqf-pwjh-2hm6, the consolidated SSRF
-advisory that credits <strong>0x3lr3yyy</strong> and <strong>K4yd0</strong> for the Git repository URL
-in custom templates vector.</p>
+Portainer server can reach but the user cannot. This is GHSA-wqqf-pwjh-2hm6
+(<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134756">CVE-2026-134756</a>), the consolidated
+SSRF advisory that credits <strong>0x3lr3yyy</strong> and <strong>K4yd0</strong> for the Git
+repository URL in custom templates vector.</p>
 <h2 id="tldr">TL;DR</h2>
 <ul>
 <li>Endpoint: <code>POST /api/custom_templates/create/repository</code> — access policy
@@ -56,12 +57,14 @@ in custom templates vector.</p>
 <li>Result: blind SSRF. Timing and error differences reveal internal hosts and ports, and any HTTP
   service on the server's network receives the clone request.</li>
 </ul>
-<h2 id="ghsa-wqqf-pwjh-2hm6">GHSA-wqqf-pwjh-2hm6</h2>
+<h2 id="ghsa-wqqf-pwjh-2hm6">GHSA-wqqf-pwjh-2hm6 / CVE-2026-134756</h2>
 <p>Portainer makes outbound requests in several features: cloning Git repositories for stacks,
 custom templates, edge stacks and file previews; fetching Helm indexes and charts; pinging registries;
 retrieving templates and Kubernetes manifests from a URL; proxying GitLab API calls; and contacting an
 OAuth provider. GHSA-wqqf-pwjh-2hm6 consolidates that SSRF class (<code>CWE-918</code>, rated Medium,
-no CVE) and was published on 8 October 2026. The advisory lists affected versions
+CVSS 4.0 5.3) and was published on 8 October 2026; the issue was assigned
+<a href="https://nvd.nist.gov/vuln/detail/CVE-2026-134756">CVE-2026-134756</a> on 22 November 2026
+(CVSS 4.0 5.3 Medium; CVSS 3.1 5.0 Medium). The advisory lists affected versions
 <code>&gt;= 2.39.0, &lt; 2.45.1</code>; this article focuses on the custom-template Git repository URL
 vector reported on 18 March 2026.</p>
 <h2 id="vulnerable-flow">The vulnerable flow</h2>
@@ -147,9 +150,10 @@ server, and limit who can create Git-backed templates and stacks.</p>
 <li>2026-06-24: 2.43.0 released with the control.</li>
 <li>2026-09-17: 2.45.1 and 2.39.8 LTS released, completing coverage of the outbound paths.</li>
 <li>2026-10-08: Advisory published.</li>
+<li>2026-11-22: CVE-2026-134756 published for the consolidated SSRF class (CVSS 4.0 5.3 Medium).</li>
 </ul>
 <h2 id="disclosure-note">Disclosure note</h2>
-<p>This article documents the public advisory GHSA-wqqf-pwjh-2hm6 and the custom-template Git
+<p>This article documents the public advisory GHSA-wqqf-pwjh-2hm6 (CVE-2026-134756) and the custom-template Git
 repository vector credited to 0x3lr3yyy and K4yd0. It is based on the public advisory and the
 Portainer source code; no live Portainer deployment or customer environment was tested for this
 writeup.</p></div>
@@ -167,7 +171,7 @@ writeup.</p></div>
 <div class="row"><span class="k">read</span><span class="v">5 MIN</span></div>
 <div class="row"><span class="k">tags</span><span class="v"><a href="/0x3lr3yyy.github.io/tags/web-security/">web-security</a>, <a href="/0x3lr3yyy.github.io/tags/bug-bounty/">bug-bounty</a>, <a href="/0x3lr3yyy.github.io/tags/research/">research</a>, <a href="/0x3lr3yyy.github.io/tags/portainer/">portainer</a>, <a href="/0x3lr3yyy.github.io/tags/ssrf/">ssrf</a>, <a href="/0x3lr3yyy.github.io/tags/infrastructure/">infrastructure</a>, <a href="/0x3lr3yyy.github.io/tags/git/">git</a></span></div>
 </div></div>
-<div class="panelbox"><div class="panelbox__bar">case_index</div><div class="panelbox__body toc"><a href="#tldr">TL;DR</a><a href="#ghsa-wqqf-pwjh-2hm6">GHSA-wqqf-pwjh-2hm6</a><a href="#vulnerable-flow">The vulnerable flow</a><a href="#why-it-is-ssrf">Why it is SSRF</a><a href="#poc">PoC</a><a href="#impact">Impact</a><a href="#fix">Fix</a><a href="#timeline">Timeline</a><a href="#disclosure-note">Disclosure note</a></div></div>
+<div class="panelbox"><div class="panelbox__bar">case_index</div><div class="panelbox__body toc"><a href="#tldr">TL;DR</a><a href="#ghsa-wqqf-pwjh-2hm6">GHSA-wqqf-pwjh-2hm6 / CVE-2026-134756</a><a href="#vulnerable-flow">The vulnerable flow</a><a href="#why-it-is-ssrf">Why it is SSRF</a><a href="#poc">PoC</a><a href="#impact">Impact</a><a href="#fix">Fix</a><a href="#timeline">Timeline</a><a href="#disclosure-note">Disclosure note</a></div></div>
 </aside>
 </div></article></div>
 <footer class="footer"><div class="footer__inner">
